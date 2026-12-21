@@ -5,8 +5,9 @@ import '../widgets/project_card.dart';
 import 'profile.dart';
 
 class DetailScreen extends StatelessWidget {
-  const DetailScreen({super.key, required this.project});
+  const DetailScreen({super.key, required this.project, required this.saved});
   final Project project;
+  final bool saved;
   @override
   Widget build(BuildContext context) {
     final p = project;
@@ -17,6 +18,24 @@ class DetailScreen extends StatelessWidget {
           tooltip: 'Kembali',
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: gutter(context),
+            vertical: 10,
+          ),
+          child: FilledButton.icon(
+            onPressed: () => Navigator.pop(context, !saved),
+            icon: Icon(
+              saved
+                  ? Icons.bookmark_remove_outlined
+                  : Icons.bookmark_add_outlined,
+            ),
+            label: Text(saved ? 'Hapus dari favorit' : 'Simpan ke favorit'),
+          ),
         ),
       ),
       body: SafeArea(

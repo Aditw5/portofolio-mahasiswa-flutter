@@ -1,3 +1,4 @@
+import 'screens/favorites.dart';
 import 'data/projects.dart';
 import 'screens/detail.dart';
 import 'package:flutter/material.dart';
@@ -34,11 +35,23 @@ class PortfolioShell extends StatefulWidget {
 
 class _PortfolioShellState extends State<PortfolioShell> {
   int index = 0;
-  void openProject(Project project) {
-    Navigator.push(
+  Set<String> saved = {};
+  Future<void> openProject(Project project) async {
+    final result = await Navigator.push<bool>(
       context,
-      MaterialPageRoute<void>(builder: (_) => DetailScreen(project: project)),
+      MaterialPageRoute<bool>(
+        builder: (_) =>
+            DetailScreen(project: project, saved: saved.contains(project.id)),
+      ),
     );
+    if (!mounted || result == null) return;
+    setState(() {
+      if (result) {
+        saved.add(project.id);
+      } else {
+        saved.remove(project.id);
+      }
+    });
   }
 
   void select(int value) => setState(() => index = value);
@@ -52,8 +65,14 @@ class _PortfolioShellState extends State<PortfolioShell> {
             onBrowse: () => select(1),
             onProfile: () => Navigator.pushNamed(context, ProfileScreen.route),
             onOpen: openProject,
+            saved: saved,
           ),
-          ProjectsScreen(onOpen: openProject),
+          ProjectsScreen(onOpen: openProject, saved: saved),
+          FavoritesScreen(
+            saved: saved,
+            onOpen: openProject,
+            onBrowse: () => select(1),
+          ),
           const ProfileScreen(),
         ],
       ),
@@ -84,6 +103,11 @@ class _PortfolioShellState extends State<PortfolioShell> {
             icon: Icon(Icons.grid_view_outlined),
             activeIcon: Icon(Icons.grid_view_rounded),
             label: 'Proyek',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bookmark_border_rounded),
+            activeIcon: Icon(Icons.bookmark_rounded),
+            label: 'Favorit',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline_rounded),

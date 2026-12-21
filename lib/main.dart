@@ -1,3 +1,5 @@
+import 'data/projects.dart';
+import 'screens/detail.dart';
 import 'package:flutter/material.dart';
 import 'screens/home.dart';
 import 'screens/projects.dart';
@@ -14,6 +16,12 @@ class AdiFolio extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     title: 'AdiFolio',
     theme: portfolioTheme,
+    routes: {
+      ProfileScreen.route: (_) => Scaffold(
+        appBar: AppBar(title: const Text('Tentang saya')),
+        body: const SafeArea(child: ProfileScreen()),
+      ),
+    },
     home: const PortfolioShell(),
   );
 }
@@ -26,6 +34,13 @@ class PortfolioShell extends StatefulWidget {
 
 class _PortfolioShellState extends State<PortfolioShell> {
   int index = 0;
+  void openProject(Project project) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => DetailScreen(project: project)),
+    );
+  }
+
   void select(int value) => setState(() => index = value);
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -33,8 +48,12 @@ class _PortfolioShellState extends State<PortfolioShell> {
       child: IndexedStack(
         index: index,
         children: [
-          HomeScreen(onBrowse: () => select(1), onProfile: () => select(2)),
-          const ProjectsScreen(),
+          HomeScreen(
+            onBrowse: () => select(1),
+            onProfile: () => Navigator.pushNamed(context, ProfileScreen.route),
+            onOpen: openProject,
+          ),
+          ProjectsScreen(onOpen: openProject),
           const ProfileScreen(),
         ],
       ),

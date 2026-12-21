@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/favorites.dart';
 import 'data/projects.dart';
 import 'screens/detail.dart';
@@ -35,7 +36,50 @@ class PortfolioShell extends StatefulWidget {
 
 class _PortfolioShellState extends State<PortfolioShell> {
   int index = 0;
+  static const key = 'saved-projects';
   Set<String> saved = {};
+  bool modified = false;
+
+  @override
+  void initState() {
+    super.initState();
+    restore();
+  }
+
+  Future<void> restore() async {
+    try {
+      final store = await SharedPreferences.getInstance();
+      final ids = store.getStringList(key) ?? [];
+      if (!mounted || modified) return;
+      setState(
+        () =>
+            saved = ids.where((id) => projects.any((p) => p.id == id)).toSet(),
+      );
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Favorit sebelumnya tidak dapat dimuat.'),
+          ),
+        );
+    }
+  }
+
+  Future<void> persist() async {
+    try {
+      final store = await SharedPreferences.getInstance();
+      if (await store.setStringList(key, saved.toList())) return;
+    } catch (_) {
+      if (!mounted) return;
+    }
+    if (mounted)
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Perubahan hanya tersedia selama sesi ini.'),
+        ),
+      );
+  }
+
   Future<void> openProject(Project project) async {
     final result = await Navigator.push<bool>(
       context,
@@ -46,12 +90,14 @@ class _PortfolioShellState extends State<PortfolioShell> {
     );
     if (!mounted || result == null) return;
     setState(() {
+      modified = true;
       if (result) {
         saved.add(project.id);
       } else {
         saved.remove(project.id);
       }
     });
+    await persist();
   }
 
   void select(int value) => setState(() => index = value);

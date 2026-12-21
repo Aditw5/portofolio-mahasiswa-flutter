@@ -56,12 +56,10 @@ class _PortfolioShellState extends State<PortfolioShell> {
             saved = ids.where((id) => projects.any((p) => p.id == id)).toSet(),
       );
     } catch (_) {
-      if (mounted)
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Favorit sebelumnya tidak dapat dimuat.'),
-          ),
-        );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Favorit sebelumnya tidak dapat dimuat.')),
+      );
     }
   }
 
@@ -72,12 +70,12 @@ class _PortfolioShellState extends State<PortfolioShell> {
     } catch (_) {
       if (!mounted) return;
     }
-    if (mounted)
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Perubahan hanya tersedia selama sesi ini.'),
-        ),
-      );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Perubahan hanya tersedia selama sesi ini.'),
+      ),
+    );
   }
 
   Future<void> openProject(Project project) async {

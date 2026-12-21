@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
+import 'screens/home.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+void main() => runApp(const AdiFolio());
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class AdiFolio extends StatelessWidget {
+  const AdiFolio({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  Widget build(BuildContext context) => const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'AdiFolio',
+    home: Scaffold(body: SafeArea(child: HomeScreen())),
+  );
 }

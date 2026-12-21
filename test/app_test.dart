@@ -2,8 +2,10 @@ import 'package:adifolio/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Menampilkan Hello World', (tester) async {
-    await tester.pumpWidget(const MainApp());
-    expect(find.text('Hello World!'), findsOneWidget);
+  testWidgets('Beranda menampilkan identitas pemilik portofolio', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const AdiFolio());
+    expect(find.text('Adi Tiya Wiranda'), findsOneWidget);
   });
 }

@@ -1,3 +1,4 @@
+import 'theme.dart';
 import 'package:flutter/material.dart';
 import 'screens/home.dart';
 
@@ -7,9 +8,10 @@ class AdiFolio extends StatelessWidget {
   const AdiFolio({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
+    theme: portfolioTheme,
     debugShowCheckedModeBanner: false,
     title: 'AdiFolio',
-    home: Scaffold(body: SafeArea(child: HomeScreen())),
+    home: const Scaffold(body: SafeArea(child: HomeScreen())),
   );
 }
